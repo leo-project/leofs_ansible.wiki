@@ -42,7 +42,41 @@ Configurable parameters could be found in `{role}/defaults/main.yml`, for explan
 5. `stop_leofs.yml` Stop LeoFS Cluster
 6. `purge_leofs.yml` Purge LeoFS Cluster (Force Stop and Delete)
 
-## Usage
+## Important Setting
+LeoFS can start with default settings easily without extra configuration, but there are few must-have/import settings.
 
-## Other Administrative Tasks
-1. Add Storage
+### LeoManagers
+```yaml
+leo_manager_0_nodename: M0@host1
+leo_manager_1_nodename: M1@host1
+```
+These are crucial information for LeoFS, the example [group_vars/all](group_vars/all) would automatically generate based on Ansible inventory `[leo_manager_0]` and `[leo_manager_1]`
+
+If you do not include LeoManagers in inventory, you need to explicitly set the variables
+
+## Usage
+1. Setup Inventory (Reference to [hosts.sample](hosts.sample)
+    ```yaml
+    [leo_manager_0]
+    host_for_manager_0
+    [leo_manager_1]
+    host_for_manager_1
+    [leo_storage]
+    host(s)_for_storages
+    [leo_gateway]
+    host(s)_for_gateway
+    ```
+
+2. Choose Install Method (Package / Source)
+    ```yaml
+    [all:vars]
+    leofs_version=1.2.22
+    build_temp_path="/tmp/leofs_builder"
+    build_install_path="/tmp/"
+    source="package" | "build"
+    ```
+
+3. Run Ansible-Playbook
+    ```bash
+    $ ansible-playbook -i hosts {playbook}.yml
+    ```
