@@ -1,12 +1,14 @@
 ## Important Setting
-LeoFS can start with default settings easily without extra configuration, but there are few must-have/import settings.
+LeoFS can start with default settings easily without extra configuration, but there are few must-have/important settings.
 
 ### LeoManagers
 ```yaml
 leo_manager_0_nodename: M0@host1
 leo_manager_1_nodename: M1@host1
 ```
-These are crucial information for LeoFS, the example [group_vars/all](group_vars/all) would automatically generate based on Ansible inventory `[leo_manager_0]` and `[leo_manager_1]`
+LeoFS Components (LeoStorage, LeoGateway) contact LeoManager to register themselves and discover other peers.
+
+Included example [group_vars/all](group_vars/all) would automatically discover the setting based on Ansible inventory in group `[leo_manager_0]` and `[leo_manager_1]`
 
 If you do not include LeoManagers in inventory, you need to explicitly set the variables
 
@@ -36,3 +38,26 @@ If you do not include LeoManagers in inventory, you need to explicitly set the v
     ```bash
     $ ansible-playbook -i hosts {playbook}.yml
     ```
+
+4. (Example) Deploy a LeoFS Cluster
+    ```bash
+    ## Build LeoFS
+    $ ansible-playbook -i hosts build_leofs.yml
+
+    ## Install LeoFS
+    $ ansible-playbook -i hosts install_leofs.yml
+
+    ## Config LeoFS
+    $ ansible-playbook -i hosts config_leofs.yml
+
+    ## Start LeoFS
+    $ ansible-playbook -i hosts start_leofs.yml
+
+    ## Stop LeoFS
+    $ ansible-playbook -i hosts stop_leofs.yml
+
+    ## Purge LeoFS
+    $ ansible-playbook -i hosts purge_leofs.yml
+    ```
+
+You may need to use the `-b` option to escalate your permission when install with package
