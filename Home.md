@@ -1,34 +1,31 @@
 ## Description
-This is a repository containing LeoFS role definitions and baseline playbooks.
+This is a repository containing Ansible Playbooks (`*.yml`) and Roles (`roles/*`) to simplify LeoFS Cluster Managerment.
 
 1. Users can easily deploy LeoFS cluster with several commands (`ansible-playbook`) 
-2. Advanced users can write their own playbooks based on supplied role definitions to simplify deployment/administration tasks.
+2. Administrators can easily write theris own playbooks with the roles Advanced users can write their own playbooks with the supplied role definitions
 
 ## Roles
-Roles for LeoFS components are provided to ease the difficulties in installation and configuration.
-### Builder
-This is an optional components of LeoFS, it is useful when user want to test LeoFS from development branch or on platforms without pre-built packages.
+Role definitions for LeoFS components are provided to simplify installation and configuration.
 
-User can write their own build script to customize the compilation, for example, check out develop version of particular component.
-
-### LeoManager / LeoStorage / LeoGateway
-These roles correspond to the three components in LeoFS [`LeoManager` (Primary/Secondary)](https://github.com/leo-project/leo_manager) [`LeoStorage`](https://github.com/leo-project/leo_storage) [`LeoGateway`](https://github.com/leo-project/leo_gateway)
-
-Some options are applicable to all three components, they are put together under role `common`
+1. Builder (`builder`) - Build LeoFS Package from Source
+2. Common (`common`) - Common Operations such as preparing directories
+3. LeoManager (`leo_manager_0` and `leo_manager_1`) - Manager Nodes
+4. LeoStorage (`leo_storage`) - Storage Nodes
+5. LeoGateway (`leo_gateway`) - Gateway Nodes
 
 #### Directory Structure
 *LeoManager (Primary) `leo_manager_0` as an example*
 ```bash
 ├── leo_manager_0
 │   ├── defaults
-│   │   ├── main.yml
+│   │   ├── main.yml (Default Settings for Primary LeoManager)
 │   ├── meta
-│   │   └── main.yml
+│   │   └── main.yml (Dependency of Role, i.e. common)
 │   ├── tasks
-│   │   ├── control.yml
-│   │   ├── main.yml
+│   │   ├── control.yml (Tasks Definition for Start/Stop/Purge Node)
+│   │   ├── main.yml (Main Task File)
 │   └── templates
-│       ├── leo_manager_0.conf.j2
+│       ├── leo_manager_0.conf.j2 (LeoManager Configuration Template)
 ```
 
 #### Parameters
