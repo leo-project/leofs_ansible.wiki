@@ -55,3 +55,33 @@ If you do not include LeoManagers in inventory, you need to explicitly set the v
     ```
 
 You may need to use the `-b` option to escalate your permission
+
+## Custom Build Script
+By default, builder would checkout the primary branch (`master`) of LeoFS to build the package.
+
+User can customize the build process with custom build script by setting the `build_script` variable
+```
+## Build LeoFS
+- hosts: builder
+  gather_facts: False
+  vars:
+      build_script: "build_custom.sh"
+  roles:
+    - role: builder
+```
+The script would be run with two arguments `build_path` and `tag`, it should put the built LeoFS package under `build_path`
+
+## Configuring LeoFS Components
+All parameters for LeoFS Components can be configured with Ansible Template Module.
+
+To override the default settings (`{role}/defaults/main.yml`), one can set variables in the inventory file
+
+```
+[leo_gateway]
+## Set the Nodename of ONE LeoGateway
+192.168.100.35 leofs_module_nodename=G0@192.168.100.35
+
+[leo_gateway:vars]
+## Disable Disk Cache for ALL LeoGateway
+leo_gateway_dcache_size=0
+```
