@@ -52,12 +52,6 @@ If you do not include LeoManagers in inventory, you need to explicitly set the v
 
     ## Start LeoFS
     $ ansible-playbook -i hosts start_leofs.yml
-
-    ## Stop LeoFS
-    $ ansible-playbook -i hosts stop_leofs.yml
-
-    ## Purge LeoFS
-    $ ansible-playbook -i hosts purge_leofs.yml
     ```
 
-You may need to use the `-b` option to escalate your permission when install with package
+You may need to use the `-b` option to escalate your permission
