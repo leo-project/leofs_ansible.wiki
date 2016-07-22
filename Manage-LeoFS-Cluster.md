@@ -43,7 +43,6 @@ One can write a playbook to stop and purge (clean up AVS and other directories)
    - hosts: leo_storage
      roles:
        - { role: leo_storage, control_leofs: "stop" }
-   ```
    - hosts: leo_storage
      roles:
        - { role: leo_storage, do_purge: true }
