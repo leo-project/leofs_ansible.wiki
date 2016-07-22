@@ -31,6 +31,7 @@ To add a storage node, one just need to write a playbook to install, configure, 
 
 ## Remove Storage Node
 One can write a playbook to stop and purge (clean up AVS and other directories)
+
 1. First configure the inventory (Node in `leo_storage` group)
    ```yaml
    [leo_storage]
