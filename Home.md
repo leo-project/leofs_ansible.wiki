@@ -12,6 +12,7 @@ Role definitions for LeoFS components are provided to simplify installation and 
 3. LeoManager (`leo_manager_0` and `leo_manager_1`) - Manager Nodes
 4. LeoStorage (`leo_storage`) - Storage Nodes
 5. LeoGateway (`leo_gateway`) - Gateway Nodes
+6. Controller ('controller') - Controller (Configure `leofs-adm` tool)
 
 #### Directory Structure
 *LeoManager (Primary) `leo_manager_0` as an example*
